@@ -531,7 +531,7 @@ def test_condabin_first_posix_shell(simple_env, conda_env, no_prompt):
     shell = PosixShell(simple_env)
     proc = shell.spawn_tty()
     proc.sendline('echo "$PATH"')
-    proc.sendeof()
+    proc.sendline("exit")
     out = proc.read().decode()
     print(out)
     assert sys.prefix in out
@@ -541,7 +541,7 @@ def test_condabin_first_posix_shell(simple_env, conda_env, no_prompt):
     shell = PosixShell(conda_env)
     proc = shell.spawn_tty()
     proc.sendline("env conda info --base")
-    proc.sendeof()
+    proc.sendline("exit")
     print(out)
     out = proc.read().decode()
     assert context.root_prefix in out
