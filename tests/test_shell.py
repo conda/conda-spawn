@@ -540,7 +540,7 @@ def test_condabin_first_posix_shell(simple_env, conda_env, no_prompt):
 
     shell = PosixShell(conda_env)
     proc = shell.spawn_tty()
-    proc.sendline("conda info --base")
+    proc.sendline("env conda info --base")
     proc.sendeof()
     print(out)
     out = proc.read().decode()
