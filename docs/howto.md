@@ -3,7 +3,7 @@
 (shell-cleanup)=
 ## Clean up your shell initialization logic
 
-Since `conda-spawn` only relies on the `conda` entry point being on `PATH`, you will probably want to remove all the shell initialization stuff from your shell profiles with:
+In POSIX shells and Windows PowerShell, `conda-spawn` works with an existing `conda init` setup. Keep it if you also use `conda activate`. If you want to remove the initialization code from your shell profiles, run:
 
 ```bash
 conda init --reverse
@@ -20,40 +20,43 @@ On Windows, open the Start Menu and search for "environment variables". You will
 (in-script)=
 ## Activate an environment inside a shell script
 
-For in-script usage, please consider these replacements for `conda activate`:
+The `--hook` option prints activation commands for the shell selected by `--shell`, or the detected shell when that option is omitted. Evaluating them in the matching shell changes it in place. Run the script as a separate process to leave your interactive shell unchanged.
 
 For Unix shell scripts:
 
 ```bash
-eval "$(conda spawn --hook --shell posix <ENV-NAME>)"
+eval "$(conda spawn --hook --shell posix ENV-NAME)"
 ```
 
 For Windows CMD scripts:
 
 ```batch
-FOR /F "tokens=*" %%g IN ('conda spawn --hook --shell cmd <ENV-NAME>') do @CALL %%g
+FOR /F "tokens=*" %%g IN ('conda spawn --hook --shell cmd ENV-NAME') do @CALL %%g
 ```
 
-For Windows Powershell scripts:
+For Windows PowerShell scripts:
 
 ```powershell
-conda spawn --hook --shell powershell <ENV-NAME> | Out-String | Invoke-Expression
+conda spawn --hook --shell powershell ENV-NAME | Out-String | Invoke-Expression
 ```
 
-For example, if you want to create a new environment and activate it, it would look like this:
+For example, this Unix shell script creates an environment and activates it for the rest of the script:
 
 ```bash
 # Assumes `conda` is in PATH
 conda create -n new-env python numpy
-eval "$(conda spawn --hook --shell powershell new-env)"
+eval "$(conda spawn --hook --shell posix new-env)"
 python -c "import numpy"
 ```
 
-## Nest activated environments
+(nested-shells)=
+## Nest spawned shells
 
-Nested activation is disallowed by default. Instead we strongly recommend to only activate one environment at a time. Either open a new terminal session (window, tab, `screen`, `tmux`...) or close the current one with `exit` or <kbd>Ctrl</kbd>+<kbd>D</kbd>, and then run `conda spawn` again.
+Starting another `conda spawn` inside a spawned session is disallowed by default. To switch environments, run `exit` and start a new session with `conda spawn ENV-NAME`. On Unix, <kbd>Ctrl</kbd>+<kbd>D</kbd> also closes the current shell.
 
-That said, if you really want to reuse the current session, you can use one of these two nesting flags:
+To start a nested shell, choose one of these flags:
 
-- `--replace` will deactivate the current environment and activate the new one. Only the binaries in the new environment will be visible in `PATH`.
-- `--stack` will _not_ deactivate the current environment. Instead, it will activate the new one on top. Binaries in both environments will be visible in `PATH`, but the ones from the new environment will have precedence.
+- `conda spawn --replace ENV-NAME` replaces the inherited environment's entries in the new shell's `PATH` with those of the selected environment.
+- `conda spawn --stack ENV-NAME` keeps both environments in the new shell's `PATH`, with the selected environment's executables taking precedence over the inherited environment's executables.
+
+Both commands start a child shell. The parent session remains unchanged, and `exit` returns to it. The conda installation that launched the shell keeps its `condabin` first in `PATH` so conda commands resolved through `PATH` use that installation.

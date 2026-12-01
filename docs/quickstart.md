@@ -4,7 +4,7 @@
 
 `conda spawn` is a replacement subcommand for the `conda activate` and `conda deactivate` workflow.
 
-Instead of writing state to your current shell session, `conda spawn ENV-NAME` starts a new shell with your activated environment. To deactivate, exit the process with <kbd>Ctrl</kbd>+<kbd>D</kbd>, or run the command `exit`.
+`conda spawn ENV-NAME` starts a new shell with your activated environment. Run `exit` to leave it and return to the parent session. On Unix, <kbd>Ctrl</kbd>+<kbd>D</kbd> also closes the spawned shell.
 
 The typical workflow looks like this:
 
@@ -38,7 +38,7 @@ This is a `conda` plugin and goes in the `base` environment:
 conda install -n base conda-forge::conda-spawn
 ```
 
-After this, you might want to {ref}`shell-cleanup`.
+In POSIX shells and Windows PowerShell, an existing `conda init` setup can stay in place. If you want to remove it, follow the optional {ref}`shell-cleanup` guide.
 
 ## Usage
 
@@ -48,14 +48,16 @@ To activate an environment named `my-project`:
 conda spawn my-project
 ```
 
-To deactivate, exit the process with <kbd>Ctrl</kbd>+<kbd>D</kbd>, or run the command `exit`.
+Commands such as `conda info` and `conda --version` work in spawned POSIX and Windows PowerShell sessions. They use the conda installation that launched the shell, even if the activated environment contains its own conda package.
+
+Run `exit` to return to the parent session. On Unix, <kbd>Ctrl</kbd>+<kbd>D</kbd> also works. In POSIX and Windows PowerShell sessions, `conda activate` and `conda deactivate` report conda's usual shell-initialization error. Use `conda spawn` to start another environment, as described in {ref}`nested-shells`.
 
 
 ## Why?
 
 The main reasons include:
 
-- Cleaner shell interaction with no need for a `conda` shell function.
+- No need to add `conda init` code to shell startup files.
 - Avoid messing with existing shell processes.
 - Faster shell startup when `conda` is not needed.
 - Simpler installation and bookkeeping.

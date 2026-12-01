@@ -67,11 +67,11 @@ def configure_parser(parser: argparse.ArgumentParser):
         """
         Examples for --hook usage in different shells:
           POSIX:
-            source "$(conda spawn --hook ENV-NAME)"
+            eval "$(conda spawn --hook --shell posix ENV-NAME)"
           CMD:
-            FOR /F "tokens=*" %%g IN ('conda spawn --hook ENV-NAME') do @CALL %%g
-          Powershell:
-            conda spawn --hook ENV-NAME | Out-String | Invoke-Expression
+            FOR /F "tokens=*" %%g IN ('conda spawn --hook --shell cmd ENV-NAME') do @CALL %%g
+          PowerShell:
+            conda spawn --hook --shell powershell ENV-NAME | Out-String | Invoke-Expression
         """
     ).lstrip()
 
