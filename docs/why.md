@@ -16,7 +16,11 @@ This project is inspired by the workflows implemented in `poetry shell` and `pix
 
 The idea is to start new shell processes and then run the activation logic inside them. Once done, the user exits the process and returns to the parent session. No changes to shell startup files are needed.
 
-In POSIX shells, conda-spawn defines a `conda()` function that forwards commands to the conda executable that launched the shell. This replaces any conda function loaded by a startup file, so commands still work after activation clears `CONDA_EXE`. The function only forwards commands. It does not activate or deactivate environments in the running shell. Use `exit` or Ctrl+D to return to the parent session.
+In POSIX shells and Windows PowerShell, conda-spawn replaces existing `conda` aliases and functions with a function that forwards commands to the conda executable that launched the shell. This keeps commands working when startup files initialize conda and activation then clears `CONDA_EXE`. It also keeps the choice of conda installation consistent when the selected environment contains its own conda package.
+
+The forwarding function passes the launcher flags and command arguments to that executable. It does not activate or deactivate environments in the running shell. Those commands reach conda's usual shell-initialization error. Use `exit` to return to the parent session. On Unix, Ctrl+D also closes the spawned shell.
+
+The launching installation's `condabin` stays first in `PATH`. Subprocesses and other callers that resolve conda through `PATH` therefore find the same installation used by the forwarding function.
 
 For now, this idea is distributed as an optional plugin. If proven successful and it's well received by the community, we would propose adding it as a default `conda` plugin and suggest deprecating the old workflow (`conda init`, `activate` and `deactivate`).
 

@@ -8,9 +8,11 @@ Activate conda environments in new shell processes.
 
 ## What is this?
 
-`conda spawn` is a replacement subcommand for the `conda activate` and `conda deactivate` workflow
+`conda spawn` is a replacement subcommand for the `conda activate` and `conda deactivate` workflow.
 
-Instead of writing state to your current shell session, `conda spawn ENV-NAME` will start a new shell with your activated environment. To deactivate, exit the process with <kbd>Ctrl</kbd>+<kbd>D</kbd>, or run the command `exit`.
+`conda spawn ENV-NAME` starts a new shell with your activated environment. Run `exit` to leave it and return to the parent session. On Unix, <kbd>Ctrl</kbd>+<kbd>D</kbd> also closes the spawned shell.
+
+In POSIX shells and Windows PowerShell, you can keep an existing `conda init` setup. Commands such as `conda info` work in spawned sessions and use the conda installation that started the session.
 
 ## Installation
 

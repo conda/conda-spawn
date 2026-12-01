@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [//]: # (current developments)
 
+## 0.3.0 (2026-12-01)
+
+### Bug fixes
+
+* Keep conda commands working in spawned POSIX and Windows PowerShell sessions
+  after conda has been initialized. Commands use the launching conda executable
+  and preserve its arguments. (#93)
+* Restore environment activation in cmd.exe with newer conda versions, including
+  configured environment variables and activation and deactivation scripts. (#96)
+
+### Docs
+
+* Explain conda command forwarding, optional shell initialization cleanup, and
+  how to leave spawned shells on Unix and Windows.
+* Correct the POSIX `--hook` examples and clarify how nested shells preserve the
+  parent session.
+* Update contributor commands to use the configured pixi environments and tasks.
+
+### Other
+
+* Remove automatic stale-issue closure and issue locking. (#80)
+* Update CI actions, lint tooling, and shared repository infrastructure.
+
+### Contributors
+
+* @danyeaw
+* @jezdez
+* @conda-bot
+* @dependabot[bot]
+* @pre-commit-ci[bot]
+
 ## 0.2.0 (2026-08-31)
 
 ### Enhancements
